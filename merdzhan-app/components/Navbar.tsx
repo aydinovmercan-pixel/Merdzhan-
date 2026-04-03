@@ -26,6 +26,9 @@ export default function Navbar() {
             <Link href="/calculator" className="text-gray-600 hover:text-green-700 font-medium transition-colors">
               Калкулатор
             </Link>
+            <Link href="/analyze" className="text-gray-600 hover:text-green-700 font-medium transition-colors flex items-center gap-1">
+              🛰️ Анализ
+            </Link>
             <Link
               href="/#assistant"
               className="px-4 py-2 rounded-full text-white font-medium text-sm transition-opacity hover:opacity-90"
@@ -47,6 +50,7 @@ export default function Navbar() {
             <Link href="/listings" className="text-gray-700 font-medium py-1" onClick={() => setOpen(false)}>Имоти</Link>
             <Link href="/regions" className="text-gray-700 font-medium py-1" onClick={() => setOpen(false)}>Региони</Link>
             <Link href="/calculator" className="text-gray-700 font-medium py-1" onClick={() => setOpen(false)}>Калкулатор</Link>
+            <Link href="/analyze" className="text-gray-700 font-medium py-1" onClick={() => setOpen(false)}>🛰️ Анализ</Link>
             <Link href="/#assistant" className="text-green-700 font-medium py-1" onClick={() => setOpen(false)}>AI Асистент</Link>
           </div>
         )}

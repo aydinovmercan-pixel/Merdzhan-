@@ -4,9 +4,10 @@ import ChatAssistant from "@/components/ChatAssistant";
 
 const FEATURES = [
   { icon: "🤖", title: "AI Асистент", desc: "Задавайте въпроси за пазара, цените и правните изисквания – получавайте отговори мигновено." },
-  { icon: "🗺️", title: "Регионален Анализ", desc: "Сравнете потенциала на различните региони: Добруджа, Тракия, Лудогорие и повече." },
-  { icon: "📊", title: "Калкулатор", desc: "Изчислете очакваната доходност от рента, субсидии и поскъпване на земята." },
-  { icon: "📋", title: "Имоти", desc: "Разгледайте обяви за земеделски земи от цяла България с ключови данни." },
+  { icon: "🛰️", title: "Анализ на Снимки", desc: "Качете сателитна снимка или PDF документ – AI ще оцени земята, почвата и инвестиционния потенциал.", href: "/analyze" },
+  { icon: "🗺️", title: "Регионален Анализ", desc: "Сравнете потенциала на различните региони: Добруджа, Тракия, Лудогорие и повече.", href: "/regions" },
+  { icon: "📊", title: "Калкулатор", desc: "Изчислете очакваната доходност от рента, субсидии и поскъпване на земята.", href: "/calculator" },
+  { icon: "📋", title: "Имоти", desc: "Разгледайте обяви за земеделски земи от цяла България с ключови данни.", href: "/listings" },
 ];
 
 const STATS = [
@@ -90,15 +91,21 @@ export default function Home() {
             Всичко необходимо за умна инвестиция
           </h2>
           <p className="text-center text-gray-500 mb-10">Един инструмент – всички данни</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="p-6 rounded-2xl border hover:shadow-lg transition-shadow"
-                style={{ borderColor: "#e8f5e9", background: "#f9fdfb" }}>
-                <div className="text-4xl mb-3">{f.icon}</div>
-                <h3 className="font-bold text-lg mb-2" style={{ color: "#1b4332" }}>{f.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FEATURES.map((f) => {
+              const inner = (
+                <div className="p-6 rounded-2xl border hover:shadow-lg transition-shadow h-full"
+                  style={{ borderColor: "#e8f5e9", background: "#f9fdfb" }}>
+                  <div className="text-4xl mb-3">{f.icon}</div>
+                  <h3 className="font-bold text-lg mb-2" style={{ color: "#1b4332" }}>{f.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
+                  {f.href && <p className="text-green-600 text-sm mt-3 font-medium">Отвори →</p>}
+                </div>
+              );
+              return f.href
+                ? <Link key={f.title} href={f.href}>{inner}</Link>
+                : <div key={f.title}>{inner}</div>;
+            })}
           </div>
         </div>
       </section>
@@ -131,6 +138,35 @@ export default function Home() {
                 <p className="font-semibold" style={{ color: "#2d6a4f" }}>{r.yield}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Analyze CTA */}
+      <section className="py-14 px-4" style={{ background: "#1b4332" }}>
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8">
+          <div className="flex-1 text-white">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm mb-4"
+              style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)" }}>
+              🛰️ НОВО – Сателитен AI Анализ
+            </div>
+            <h2 className="text-2xl font-bold mb-3">Анализирайте всеки имот преди да купите</h2>
+            <p className="text-green-200 leading-relaxed mb-5">
+              Качете сателитна снимка или PDF документ и получете мигновена AI оценка –
+              тип почва, качество, рискове от ерозия, достъп, кадастрални данни и инвестиционен потенциал.
+            </p>
+            <div className="flex flex-wrap gap-3 text-sm">
+              {["📸 Сателитни снимки", "📄 PDF актове", "🗺️ Кадастрални карти", "✈️ Дронни снимки"].map((t) => (
+                <span key={t} className="px-3 py-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.1)" }}>{t}</span>
+              ))}
+            </div>
+          </div>
+          <div className="flex-shrink-0">
+            <Link href="/analyze"
+              className="block px-8 py-4 rounded-2xl font-bold text-lg transition-transform hover:scale-105 text-center"
+              style={{ background: "#f0c040", color: "#1b4332" }}>
+              🛰️ Анализирай Имот
+            </Link>
           </div>
         </div>
       </section>
